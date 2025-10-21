@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>YOLO Action Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>YOLO Action Dashboard</h1>
+    <div class="status" id="serverStatus">Server: <span id="srvTxt">offline</span></div>
+  </header>
+
+  <main>
+    <section id="controls">
+      <button id="btnRefresh" onclick="refreshStatus()">Refresh status</button>
+      <button onclick="attachStreamToAll()">Attach streams to all cards</button>
+    </section>
+
+    <section id="cctvGrid" class="grid">
+      <!-- Four sample camera cards; frontend will request /video_feed?cam=<index> -->
+      <div class="card">
+        <div class="card-header">Camera 0</div>
+        <div class="card-body" id="video-0">
+          <div class="placeholder">Video 0</div>
+        </div>
+        <div class="card-footer">
+          <button onclick="playStream(0)">Play</button>
+          <button onclick="snapshot(0)">Snapshot</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Camera 1</div>
+        <div class="card-body" id="video-1">
+          <div class="placeholder">Video 1</div>
+        </div>
+        <div class="card-footer">
+          <button onclick="playStream(1)">Play</button>
+          <button onclick="snapshot(1)">Snapshot</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Camera 2</div>
+        <div class="card-body" id="video-2">
+          <div class="placeholder">Video 2</div>
+        </div>
+        <div class="card-footer">
+          <button onclick="playStream(2)">Play</button>
+          <button onclick="snapshot(2)">Snapshot</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Camera 3</div>
+        <div class="card-body" id="video-3">
+          <div class="placeholder">Video 3</div>
+        </div>
+        <div class="card-footer">
+          <button onclick="playStream(3)">Play</button>
+          <button onclick="snapshot(3)">Snapshot</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Report Modal -->
+  <div id="reportModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" onclick="closeReportModal()">×</button>
+      <h2 id="modalTitle">Report</h2>
+      <div class="modal-body">
+        <p><strong>Event:</strong> <span id="modalEvent"></span></p>
+        <p><strong>Camera:</strong> <span id="modalCamera"></span></p>
+        <p><strong>Time:</strong> <span id="modalTime"></span></p>
+        <p><strong>Details:</strong> <pre id="modalDetails"></pre></p>
+        <div id="modalImageWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
